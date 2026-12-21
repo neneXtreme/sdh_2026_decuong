@@ -25,3 +25,4 @@ Thumbs.db
 .vscode/
 *.log
 *.tmp
+session_*.md

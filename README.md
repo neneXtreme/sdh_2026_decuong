@@ -16,6 +16,8 @@ datasets/raw/dataset.zip                         # dữ liệu gốc (không gi�
 datasets/test/<Dataset>/{images,masks}/          # 798 cặp test đã trích xuất
 models/baseline/baseline_unetpp_best_v2.pt
 models/proposed/proposed_unetplusplus_sam_dino_oneformer_v7.pt
+local_evaluation_baseline_vs_proposed.ipynb      # notebook đánh giá full 798 ảnh + biểu đồ + qualitative
+quick_qualitative_baseline_vs_proposed.ipynb     # notebook xem nhanh 6 ca cực trị từ full run mới nhất
 local_eval/
   extract_test_data.py   # trích chọn lọc test_* từ dataset.zip (stream tar, kiểm tra SHA256)
   config.py              # đường dẫn, tham số, tên model, metrics
@@ -33,6 +35,8 @@ results/
     baseline/baseline_<run>_{summary,per_image}.csv
     proposed/proposed_<run>_{summary,per_image}.csv
     comparison/comparison_<run>_summary.csv
+    figures/{metrics_by_dataset_bars,dice_boxplot_by_dataset,qualitative_grid_6_cases}.png
+quick_results/<timestamp>/                       # đầu ra notebook quick (PNG 6 ca + quick_cases_summary.csv)
 ```
 
 ## Lệnh
@@ -58,6 +62,23 @@ F:/DeCuong/.venv/Scripts/python.exe -m local_eval.run_eval --max-images 8 --batc
 Mỗi lệnh tạo một thư mục `results/runNNN_<thời điểm bắt đầu>/` mới (số run tự tăng,
 không ghi đè). Tên file luôn gồm `<model>_<run_tag>_<loại>.csv` và mỗi dòng CSV có
 cột `run_tag`, `model` để phân biệt model nào — lần chạy thứ mấy — lúc nào.
+
+### Jupyter Notebook (đã chạy sẵn kèm outputs)
+
+- `local_evaluation_baseline_vs_proposed.ipynb`: chạy full 798 ảnh × 2 model, xuất
+  `results/runNNN_<timestamp>/` **cùng định dạng CSV/JSON với CLI** (thêm `figures/`),
+  cập nhật `results/runs_index.csv`; có bar chart, box plot và grid 6 ca qualitative.
+- `quick_qualitative_baseline_vs_proposed.ipynb`: đọc `per_image` CSV của full run mới
+  nhất, chọn 6 ca cực trị (2 tốt, 2 tệ, Proposed thắng đậm, Baseline thắng đậm), chỉ
+  inference lại 6 ảnh đó và xuất `quick_results/<timestamp>/` (không ghi vào `results/`).
+
+Chọn kernel/interpreter `F:\DeCuong\.venv\Scripts\python.exe` rồi **Run All** trong VS Code/Jupyter,
+hoặc chạy headless từ root:
+
+```bash
+F:/DeCuong/.venv/Scripts/python.exe -m nbconvert --to notebook --execute --inplace local_evaluation_baseline_vs_proposed.ipynb
+F:/DeCuong/.venv/Scripts/python.exe -m nbconvert --to notebook --execute --inplace quick_qualitative_baseline_vs_proposed.ipynb
+```
 
 ## Metrics
 
