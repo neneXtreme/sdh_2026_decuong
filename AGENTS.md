@@ -1,6 +1,6 @@
 # Repository Guide
 
-Local evaluation of two polyp-segmentation models (Baseline U-Net++ vs Proposed UNet++ SAM-DINO-OneFormer v7) on five test datasets. Run all commands from `F:\DeCuong` so `local_eval.*` imports resolve. There is no packaging manifest, lockfile, linter, typecheck, or CI; dependencies are already installed in `.venv`.
+Local evaluation of two polyp-segmentation models (Baseline U-Net++ vs Proposed UNet++ SAM-DINO-OneFormer v7) on five test datasets. Run all commands from `F:\DeCuong` so `local_eval.*` imports resolve. There is no packaging manifest, lockfile, linter, typecheck, or CI; dependencies are installed in the local `.venv` (gitignored). Also gitignored: `datasets/raw/`, `datasets/test/`, `models/**/*.pt`/`.pth`, `results/`, and `opencode.json` (template: `opencode.json.example`) — a fresh clone must supply data, checkpoints, and local config itself.
 
 ## Commands
 
@@ -28,7 +28,7 @@ Local evaluation of two polyp-segmentation models (Baseline U-Net++ vs Proposed 
 - Checkpoints: `models/baseline/baseline_unetpp_best_v2.pt` and `models/proposed/proposed_unetplusplus_sam_dino_oneformer_v7.pt`.
 - `local_evaluation_guide_for_baseline_proposed_models.md` is a legacy standalone guide (`eval_compare_local.py`, `.pth` files, `test_data/`); trust `README.md` and the code instead.
 - Metrics are computed on original-resolution probabilities at threshold 0.5 with `smooth=1e-6`; MAE is mean `|prob - mask|`; latency excludes the first 5 images of each dataset.
-- Repo-local `opencode.json` defines custom agents/permissions and denies bash `python -c *`; use `-m` module invocations or script files instead of inline `python -c`.
+- `opencode.json` (gitignored; copy from `opencode.json.example` and fill the API key) defines custom agents/permissions and denies bash `python -c *`; use `-m` module invocations or script files instead of inline `python -c`.
 
 ## Python Environment
 Always use the local virtual environment at `F:\DeCuong\.venv\Scripts\python.exe` and `F:\DeCuong\.venv\Scripts\pip.exe`. Do not use global `python` or `pip`.

@@ -3,6 +3,12 @@
 Đánh giá local trên 5 tập test polyp, tính **Dice, IoU, Precision, Recall, Specificity, MAE**
 và TP/FP/FN/TN cho từng ảnh, kèm so sánh Proposed − Baseline (Wilcoxon + paired t-test).
 
+> Lưu ý: `datasets/`, `models/**/*.pt`, `results/` và `opencode.json` bị loại khỏi Git (xem `.gitignore`).
+> Khi clone repo, cần tự chuẩn bị `datasets/raw/dataset.zip` và 2 checkpoint trong `models/`
+> (và copy `opencode.json.example` → `opencode.json` nếu dùng OpenCode). Guide
+> `local_evaluation_guide_for_baseline_proposed_models.md` là bản cũ standalone (`eval_compare_local.py`,
+> `.pth`, `test_data/`); hãy dùng README này và code trong `local_eval/`.
+
 ## Cấu trúc
 
 ```text
@@ -31,22 +37,22 @@ results/
 
 ## Lệnh
 
-Dùng Python trong venv (`F:\DeCuong\.venv\Scripts\python.exe`), chạy tại `F:\DeCuong`:
+Dùng Python trong venv (`F:\DeCuong\.venv\Scripts\python.exe`, không dùng `python` toàn cục), chạy tại `F:\DeCuong`:
 
 ```bash
 # Trích dữ liệu test (chỉ cần một lần; đã chạy)
-python local_eval/extract_test_data.py
+F:/DeCuong/.venv/Scripts/python.exe local_eval/extract_test_data.py
 
 # Unit test
-python -m unittest discover -s local_eval/tests -t . -v
+F:/DeCuong/.venv/Scripts/python.exe -m unittest discover -s local_eval/tests -t . -v
 
 # Đánh giá đầy đủ cả 2 model (mặc định batch 16, 4 workers, AMP FP16 trên CUDA)
-python -m local_eval.run_eval
+F:/DeCuong/.venv/Scripts/python.exe -m local_eval.run_eval
 
 # Chạy riêng 1 model / 1 phần dữ liệu
-python -m local_eval.run_eval --models baseline
-python -m local_eval.run_eval --models proposed --datasets CVC-300 Kvasir
-python -m local_eval.run_eval --max-images 8 --batch-size 4 --num-workers 2 --results-dir <tmp>
+F:/DeCuong/.venv/Scripts/python.exe -m local_eval.run_eval --models baseline
+F:/DeCuong/.venv/Scripts/python.exe -m local_eval.run_eval --models proposed --datasets CVC-300 Kvasir
+F:/DeCuong/.venv/Scripts/python.exe -m local_eval.run_eval --max-images 8 --batch-size 4 --num-workers 2 --results-dir <tmp>
 ```
 
 Mỗi lệnh tạo một thư mục `results/runNNN_<thời điểm bắt đầu>/` mới (số run tự tăng,
