@@ -26,7 +26,7 @@ Local evaluation of two polyp-segmentation models (Baseline U-Net++ vs Proposed 
 - Every run creates a new `results/runNNN_YYYYMMDD_HHMMSS/` directory; numbering scans existing `runNNN_*` dirs and never overwrites. Use `--results-dir` for throwaway runs; do not edit/delete existing `results/` or checkpoints.
 - Output files: `<run>/<model>/<model>_<run_tag>_{summary,per_image}.csv`, `<run>/comparison/comparison_<run_tag>_summary.csv` (both models only), `<run>/metadata.json`, and `results/runs_index.csv` (status transitions `running` -> `success`/`failed`).
 - Checkpoints: `models/baseline/baseline_unetpp_best_v2.pt` and `models/proposed/proposed_unetplusplus_sam_dino_oneformer_v7.pt`.
-- `local_evaluation_guide_for_baseline_proposed_models.md` is a legacy standalone guide (`eval_compare_local.py`, `.pth` files, `test_data/`); trust `local_eval/README.md` and the code instead.
+- `local_evaluation_guide_for_baseline_proposed_models.md` is a legacy standalone guide (`eval_compare_local.py`, `.pth` files, `test_data/`); trust `README.md` and the code instead.
 - Metrics are computed on original-resolution probabilities at threshold 0.5 with `smooth=1e-6`; MAE is mean `|prob - mask|`; latency excludes the first 5 images of each dataset.
 - Repo-local `opencode.json` defines custom agents/permissions and denies bash `python -c *`; use `-m` module invocations or script files instead of inline `python -c`.
 
