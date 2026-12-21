@@ -1,0 +1,260 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless",
+        "--viewport-size=1280x720",
+        "--output-dir=./docs/screenshots"
+      ],
+      "enabled": true
+    }
+  },
+  "default_agent": "plan",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "small_model": "google/gemini-3.5-flash-lite",
+  "providers": {
+    "runcomputer": {
+      "name": "Runcomputer",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.runcomputer.id/v1",
+        "apiKey": "YOUR_RUNCOMPUTER_API_KEY"
+      },
+      "models": {
+        "deepseek-v4.1-flash-1214-free": {
+          "name": "DeepSeek V4.1 Flash 1214 Free"
+        }
+      }
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true
+  },
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      ".venv/**",
+      "dist/**",
+      "build/**",
+      "__pycache__/**",
+      ".git/**"
+    ]
+  },
+  "permission": {
+    "doom_loop": "ask",
+    "external_directory": "ask",
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "config/notify.yaml": "ask"
+    },
+    "bash": {
+      "*": "ask",
+      "git status": "allow",
+      "git status *": "allow",
+      "git diff": "allow",
+      "git diff *": "allow",
+      "git log *": "allow",
+      "git show *": "allow",
+      "python -m pytest *": "allow",
+      "python -m simulator.load_test *": "allow",
+      "python -c *": "deny",
+      "git commit *": "ask",
+      "git push *": "deny",
+      "git checkout *": "deny",
+      "git reset *": "deny",
+      "git clean *": "deny",
+      "rm -rf *": "deny"
+    }
+  },
+  "agent": {
+    "plan": {
+      "description": "Read-only architecture and planning using GPT-6.2 Sol",
+      "mode": "primary",
+      "model": "nano-gpt/openai/gpt-6.2-sol",
+      "variant": "medium",
+      "temperature": 0.1,
+      "steps": 40,
+      "permission": {
+        "edit": {
+          "*": "deny",
+          ".opencode/plans/*.md": "allow",
+          "AGENTS.md": "ask",
+          "docs/*.md": "ask"
+        },
+        "bash": {
+		  "*": "deny",
+		  "git status": "allow",
+		  "git status *": "allow",
+		  "git diff": "allow",
+		  "git diff *": "allow",
+		  "git log": "allow",
+		  "git log *": "allow",
+		  "git show *": "allow",
+		  "git blame *": "allow",
+		  "git grep *": "allow",
+		  "git branch --list*": "allow",
+		  "git branch -a*": "allow",
+		  "git branch -r*": "allow",
+		  "git branch -v*": "allow",
+		  "git branch --show-current": "allow",
+		  "git tag --list*": "allow",
+		  "git tag -l*": "allow",
+		  "git rev-parse *": "allow",
+		  "git ls-files*": "allow",
+		  "git ls-tree *": "allow",
+		  "git remote -v": "allow",
+		  "git stash list*": "allow"
+		}
+      }
+    },
+    "plan-hydrogen": {
+      "description": "Secondary planning agent using Gemini 4 Hydrogen for @-attached large docs",
+      "mode": "primary",
+      "model": "google/gemini-4-hydrogen",
+      "variant": "high",
+      "temperature": 0.1,
+      "steps": 40,
+      "permission": {
+        "read": {
+          "*": "allow",
+          "*.env": "deny",
+          "*.env.*": "deny",
+          "*.env.example": "allow",
+          "config/notify.yaml": "deny"
+        },
+        "edit": {
+          "*": "deny",
+          ".opencode/plans/*.md": "allow",
+          "AGENTS.md": "ask"
+        },
+        "bash": {
+		  "*": "deny",
+		  "git status": "allow",
+		  "git status *": "allow",
+		  "git diff": "allow",
+		  "git diff *": "allow",
+		  "git log": "allow",
+		  "git log *": "allow",
+		  "git show *": "allow",
+		  "git blame *": "allow",
+		  "git grep *": "allow",
+		  "git branch --list*": "allow",
+		  "git branch -a*": "allow",
+		  "git branch -r*": "allow",
+		  "git branch -v*": "allow",
+		  "git branch --show-current": "allow",
+		  "git tag --list*": "allow",
+		  "git tag -l*": "allow",
+		  "git rev-parse *": "allow",
+		  "git ls-files*": "allow",
+		  "git ls-tree *": "allow",
+		  "git remote -v": "allow",
+		  "git stash list*": "allow"
+		}
+      }
+    },
+    "build": {
+		"description": "Bounded implementation using DeepSeek V4.1 Flash",
+		"mode": "primary",
+		"model": "opencode/deepseek-v4.1-flash-free",
+		"variant": "high",
+		"temperature": 0.2,
+		"steps": 60,
+		"permission": {
+			"edit": {
+			"*": "allow"
+			},
+			"bash": {
+			"*": "allow",
+			"git status *": "allow",
+			"git diff *": "allow",
+			"git log *": "allow",
+			"git show *": "allow",
+			"git add *": "allow",
+			"git commit *": "allow",
+			"git fetch *": "allow",
+			"git pull *": "allow",
+			"git stash *": "allow",
+			"git checkout *": "ask",
+			"git switch *": "ask",
+			"git branch *": "ask",
+			"git merge *": "ask",
+			"git rebase *": "ask",
+			"git reset *": "ask",
+			"git push *": "ask",
+			"git push * --force*": "deny",
+			"git push * -f*": "deny",
+			"git push origin main*": "deny",
+			"git push origin dev*": "deny",
+			"git push * main*": "deny",
+			"git push * dev*": "deny"
+			}
+		}
+	},
+    "explore": {
+      "description": "Fast read-only codebase search subagent",
+      "mode": "subagent",
+      "model": "google/gemini-3.5-flash-lite",
+      "steps": 15,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny",
+        "task": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "review": {
+      "description": "Read-only git diff review using GPT-6.2 Sol",
+      "mode": "subagent",
+      "model": "nano-gpt/openai/gpt-6.2-sol",
+      "variant": "medium",
+      "temperature": 0.1,
+      "steps": 15,
+      "prompt": "Review the current git diff against the stated plan. Flag logic bugs, missed edge cases, security flaws, and weakened tests. Do not modify files.",
+      "permission": {
+        "edit": "deny",
+        "task": "deny",
+        "bash": {
+          "*": "deny",
+          "git status": "allow",
+          "git status *": "allow",
+          "git diff": "allow",
+          "git diff *": "allow",
+          "git log *": "allow",
+          "git show *": "allow"
+        }
+      }
+    },
+    "review-hydrogen": {
+      "description": "Secondary read-only git diff review using Gemini 4 Hydrogen",
+      "mode": "subagent",
+      "model": "google/gemini-4-hydrogen",
+      "variant": "high",
+      "temperature": 0.1,
+      "steps": 40,
+      "prompt": "Review the current git diff against the stated plan. Flag logic bugs, missed edge cases, security flaws, and weakened tests. Do not modify files.",
+      "permission": {
+        "edit": "deny",
+        "task": "deny",
+        "bash": {
+          "*": "deny",
+          "git status": "allow",
+          "git status *": "allow",
+          "git diff": "allow",
+          "git diff *": "allow",
+          "git log *": "allow",
+          "git show *": "allow"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Secrets / local config
+opencode.json
+.env
+.env.*
+!.env.example
+
+# Python environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Data, weights, generated runs (large / regenerable)
+datasets/raw/
+datasets/test/
+models/**/*.pt
+models/**/*.pth
+results/
+
+# OS / editor / temp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.tmp
