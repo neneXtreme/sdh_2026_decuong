@@ -1,0 +1,99 @@
+{
+  "run_number": 1,
+  "run_tag": "run001_20261221_213052",
+  "started_at": "2026-12-21T21:30:52+07:00",
+  "finished_at": "2026-12-21T21:31:51+07:00",
+  "duration_sec": 57.94,
+  "status": "success",
+  "source": "jupyter_notebook",
+  "notebook": "local_evaluation_baseline_vs_proposed.ipynb",
+  "models": [
+    "baseline",
+    "proposed"
+  ],
+  "model_labels": {
+    "baseline": "Baseline UNet++ v2",
+    "proposed": "Proposed UNet++ SAM-DINO-OneFormer v7"
+  },
+  "checkpoints": {
+    "baseline": "models/baseline/baseline_unetpp_best_v2.pt",
+    "proposed": "models/proposed/proposed_unetplusplus_sam_dino_oneformer_v7.pt"
+  },
+  "device": {
+    "type": "cuda",
+    "name": "NVIDIA GeForce RTX 4070 SUPER",
+    "total_vram_gib": 11.99,
+    "cuda_version": "12.8",
+    "cudnn_version": 91900
+  },
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "albumentations": "2.0.8",
+    "scipy": "1.18.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "settings": {
+    "img_size": 352,
+    "threshold": 0.5,
+    "smooth": 1e-06,
+    "eval_original_res": true,
+    "batch_size": 16,
+    "num_workers": 0,
+    "amp_fp16": true,
+    "cudnn_benchmark": true,
+    "max_images": null,
+    "metrics": [
+      "dice",
+      "iou",
+      "precision",
+      "recall",
+      "specificity",
+      "mae"
+    ]
+  },
+  "datasets": {
+    "CVC-300": 60,
+    "CVC-ClinicDB": 62,
+    "CVC-ColonDB": 380,
+    "ETIS-LaribPolypDB": 196,
+    "Kvasir": 100
+  },
+  "total_images_evaluated": 798,
+  "load_info": {
+    "baseline": {
+      "checkpoint": "F:\\DeCuong\\models\\baseline\\baseline_unetpp_best_v2.pt",
+      "label": "Baseline UNet++ v2",
+      "missing": [],
+      "ignored_train_heads": [],
+      "epoch": 30,
+      "phase": null,
+      "val_dice": 0.869820950673213
+    },
+    "proposed": {
+      "checkpoint": "F:\\DeCuong\\models\\proposed\\proposed_unetplusplus_sam_dino_oneformer_v7.pt",
+      "label": "Proposed UNet++ SAM-DINO-OneFormer v7",
+      "missing": [],
+      "ignored_train_heads": [
+        "linear1.weight",
+        "linear1.bias",
+        "linear2.weight",
+        "linear2.bias",
+        "linear.proj_weight",
+        "linear.pca_mean",
+        "linear.is_fitted"
+      ],
+      "epoch": 39,
+      "phase": 2,
+      "val_dice": 0.8788772677553112
+    }
+  },
+  "figures": [
+    "figures/metrics_by_dataset_bars.png",
+    "figures/dice_boxplot_by_dataset.png",
+    "figures/qualitative_grid_6_cases.png"
+  ]
+}

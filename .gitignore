@@ -16,8 +16,6 @@ datasets/raw/
 datasets/test/
 models/**/*.pt
 models/**/*.pth
-results/
-quick_results/
 
 # OS / editor / temp
 .DS_Store
@@ -26,4 +24,4 @@ Thumbs.db
 .vscode/
 *.log
 *.tmp
-session_*.md
+session-*.md
