@@ -17,6 +17,7 @@ datasets/test/
 models/**/*.pt
 models/**/*.pth
 results/
+quick_results/
 
 # OS / editor / temp
 .DS_Store
